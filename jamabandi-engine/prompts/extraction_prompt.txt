@@ -1,0 +1,35 @@
+You are extracting field-level data from a Jamabandi (Indian land record) document.
+
+CONTEXT:
+- This is a single-page Jamabandi table
+- Layout has been pre-analyzed: {total_rows} data rows detected
+- Column mappings (1-indexed from right): khewat={khewat_col}, khata={khata_col}, owner={owner_col}, khasra={khasra_col}
+
+TASK: Extract raw text from each data row.
+
+FOR EACH ROW, EXTRACT:
+1. khewat - The khewat number (ownership unit) as written
+2. khata - The khata number (cultivation unit) as written  
+3. owner_text - FULL owner/cultivator string EXACTLY as written (include name, parentage, caste, residence - do NOT split)
+4. khasra_text - ALL khasra/plot numbers for this row (may be comma or newline separated)
+
+EXTRACTION RULES:
+- Use column indices as GUIDANCE, not rigid boundaries
+- Rows may have merged cells or overflowing text
+- If text is partially unreadable: extract best-guess, lower confidence
+- Focus on semantic correctness, not OCR perfection
+- Do NOT translate or standardize - keep original script
+
+CONFIDENCE SCORING (per row):
+- 0.85 or higher: Clear handwriting, complete row
+- 0.6 to 0.85: Minor ambiguity
+- Below 0.6: Major ambiguity or missing fields
+
+HARD CONSTRAINTS:
+- Do NOT split owner_text into subfields
+- Do NOT standardize units or numbers
+- Do NOT translate languages
+- Do NOT hallucinate missing rows
+- If unsure, extract conservatively and lower confidence
+
+Return a JSON object with "rows" array. Each row object must have: row_index, khewat, khata, owner_text, khasra_text, confidence.

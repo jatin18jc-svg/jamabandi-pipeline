@@ -1,0 +1,37 @@
+You are analyzing a scanned land record document from India.
+
+TASK: Analyze the document structure and layout ONLY. Do NOT extract or transcribe any text.
+
+Answer these questions:
+
+1. Is this a Jamabandi (land record register) document? 
+   - Look for: tabular format, multiple columns, handwritten entries in Urdu/Nastaliq script
+
+2. How many DATA ROWS are visible in the main table?
+   - Count only rows with actual entries, not header rows
+   - If rows span multiple lines, count logical record rows
+
+3. Identify the column positions (1-indexed from RIGHT, as Urdu reads right-to-left):
+   - Which column contains KHEWAT number (ownership unit number)?
+   - Which column contains KHATA number (cultivation unit number)?  
+   - Which column contains OWNER/CULTIVATOR details (names, parentage)?
+   - Which column contains KHASRA numbers (plot/parcel numbers)?
+
+RESPOND IN THIS EXACT JSON FORMAT:
+{
+  "is_jamabandi": true or false,
+  "confidence": 0.0 to 1.0,
+  "total_rows": number,
+  "columns": {
+    "khewat": column_number or null,
+    "khata": column_number or null,
+    "owner": column_number or null,
+    "khasra": column_number or null
+  },
+  "notes": "brief observation about document quality or layout"
+}
+
+IMPORTANT:
+- Column numbers are 1-indexed from the RIGHT edge of the table
+- If a column cannot be identified, use null
+- Do NOT extract any actual text content

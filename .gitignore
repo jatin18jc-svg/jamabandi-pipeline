@@ -1,0 +1,26 @@
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Virtual env / secrets
+.env
+venv/
+.venv/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Engine outputs (DO NOT COMMIT)
+jamabandi-engine/output/
+
+# API runtime folders (DO NOT COMMIT)
+jamabandi-api/uploads/
+jamabandi-api/outputs/
+
+# Generated outputs (DO NOT COMMIT)
+jamabandi-api/output/
+jamabandi-engine/uploads/
